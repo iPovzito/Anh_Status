@@ -1,10 +1,14 @@
+// index.js
 import { Client, Collection, GatewayIntentBits, REST, Routes } from "discord.js";
 import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
-import config from "./config.json" with { type: "json" };
+import 'dotenv/config'; // Cargar variables desde .env
 
-const { token, clientId } = config;
+// Tomamos el token y clientId desde .env
+const token = process.env.DISCORD_TOKEN;
+const clientId = process.env.CLIENT_ID;
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
@@ -24,8 +28,8 @@ for (const file of commandFiles) {
 }
 
 // Registrar comandos globales
-const rest = new REST({ version: "10" }).setToken(config.token);
-await rest.put(Routes.applicationCommands(config.clientId), { body: commands });
+const rest = new REST({ version: "10" }).setToken(token);
+await rest.put(Routes.applicationCommands(clientId), { body: commands });
 console.log("✅ Comandos registrados.");
 
 // Ejecución
@@ -37,7 +41,9 @@ client.on("interactionCreate", async interaction => {
     await command.execute(interaction);
   } catch (error) {
     console.error(error);
-    await interaction.reply({ content: "❌ Error al ejecutar el comando.", ephemeral: true });
+    if (!interaction.replied) {
+      await interaction.reply({ content: "❌ Error al ejecutar el comando.", ephemeral: true });
+    }
   }
 });
 
@@ -45,4 +51,4 @@ client.once("ready", () => {
   console.log(`🟢 Bot conectado como ${client.user.tag}`);
 });
 
-client.login(config.token);
+client.login(token);
