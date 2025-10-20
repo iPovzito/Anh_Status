@@ -1,0 +1,10 @@
+{
+    "name": "l4d2-bot",
+    "version": "1.0.0",
+    "main": "index.js",
+    "type": "module",
+    "dependencies": {
+        "discord.js": "^14.23.2",
+        "gamedig": "^4.3.2"
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "group": "LALOHLZ_SV",
+    "description": "Servidores LaloHlz ",
+    "servers": [
+      { "name": "[HLZ] New York #1", "ip": "135.148.150.197", "port": 27002 },
+      { "name": "[HLZ] New York #2", "ip": "135.148.150.197", "port": 27003 },
+      { "name": "[HLZ] New York #3", "ip": "135.148.150.197", "port": 27004 },
+      { "name": "[HLZ] New York #4", "ip": "135.148.150.197", "port": 27009 },
+      { "name": "[HLZ] New York #5", "ip": "135.148.150.197", "port": 27006 },
+      { "name": "The Clover #13", "ip": "135.148.150.197", "port": 27015 },
+      { "name": "RTB IV NUEVAS CUSTOM #12", "ip": "135.148.150.197", "port": 27011 },
+      { "name": "RTB IV CUSTOM ANTERIORES #14", "ip": "135.148.150.197", "port": 27007 },
+      { "name": "RTB IV Practica 60Tick #15", "ip": "135.148.150.197", "port": 27008 }
+    ]
+  }

@@ -1,0 +1,8 @@
+{
+    "group": "Sirplease_SV",
+    "description": "Servidores SirPlease",
+    "servers": [
+      { "name": "Sir's US-East #1", "ip": "103.163.186.39", "port": 27030 },
+      { "name": "Sir's US-East #2", "ip": "103.163.186.39", "port": 27031 }
+    ]
+  }
